@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}batiments List{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>batiments List</h1>
+    <a href="{{ path('app_slim_create') }}">Create New batiment</a>
+    <div>
+    {% for b in batiments %}
+        <div>
+        <p><b>Username : </b> {{ b.nom }} </p>
+        <p><b>Email : </b> {{ b.nbEtage }} </p>
+        <p><b>Number of Books : </b> {{ b.dateConstruction | date }} </p>
+        <p><b>disponible : </b> {{ b.disponible }} </p>
+        <a  href="{{ path('app_slim_details', { id : b.id })}}">Details</a>
+        <a  href="{{ path('app_slim_update', { id : b.id })}}">Update</a>
+        <a  href="{{ path('app_slim_delete', { id : b.id })}}">Delete</a>
+
+        </div><hr>
+    {% endfor %}
+    </div>
+    <div>
+    <p><b>Total Number of batiments : </b> {{ batiments|length }} </p>
+    </div>
+</div>
+{% endblock %}
